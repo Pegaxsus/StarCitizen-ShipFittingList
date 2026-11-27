@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Consulta qué naves y vehículos caben en las naves de Star Citizen.">
+  <meta name="color-scheme" content="dark">
+  <title>Compatibilidad de naves · Star Citizen</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./config.js"></script>
+  <script defer src="./data/compatibility.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wordmark"><span class="mark" aria-hidden="true"></span>Star Citizen</div>
+    <div class="top-actions">
+      <span id="patch" class="patch" hidden></span>
+      <a id="repository" class="repo" hidden>Repositorio en GitHub</a>
+    </div>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title">Compatibilidad de naves</h1>
+      <p>Consulta qué naves y vehículos caben en cada anfitriona.</p>
+    </section>
+    <section class="workspace" aria-label="Explorar compatibilidades">
+      <aside class="filters" aria-label="Filtros">
+        <div class="filter-title"><h2>Filtros</h2><button id="reset" type="button" disabled>Limpiar</button></div>
+        <label for="search">Buscar</label>
+        <div class="search-field"><span aria-hidden="true"></span><input id="search" type="search" placeholder="Nombre o fabricante" disabled></div>
+        <button id="toggle-filters" class="filter-toggle" type="button" aria-controls="filters" aria-expanded="false">Más filtros</button>
+        <fieldset id="filters" disabled>
+          <label for="vehicle-maker">Fabricante del vehículo</label>
+          <select id="vehicle-maker"><option value="">Todos</option></select>
+          <label for="host-maker">Fabricante de la anfitriona</label>
+          <select id="host-maker"><option value="">Todos</option></select>
+          <label for="host">Nave anfitriona</label>
+          <select id="host"><option value="">Todas</option></select>
+          <label for="status-filter">Compatibilidad</label>
+          <select id="status-filter">
+            <option value="">Cualquier estado</option>
+            <option value="yes">Cabe · ✔</option>
+            <option value="no">No cabe · X</option>
+            <option value="conditional">Cabe con condiciones</option>
+            <option value="pending">Faltan pruebas</option>
+            <option value="review">Por revisar</option>
+            <option value="empty">Celda vacía</option>
+          </select>
+          <label class="check"><input id="unreleased" type="checkbox"> Incluir anfitrionas no lanzadas</label>
+        </fieldset>
+      </aside>
+      <section class="results" aria-labelledby="matrix-title">
+        <div class="results-header">
+          <div class="results-title"><h2 id="matrix-title">Matriz de compatibilidad</h2><p id="counts" role="status" aria-live="polite">Cargando la matriz…</p></div>
+          <fieldset id="sections" class="segments" aria-label="Tipo de elemento" disabled>
+            <label><input type="radio" name="section" value="all" checked><span>Todos</span></label>
+            <label><input type="radio" name="section" value="ship"><span>Naves</span></label>
+            <label><input type="radio" name="section" value="ground"><span>Terrestres</span></label>
+            <label><input type="radio" name="section" value="other"><span>Otros</span></label>
+          </fieldset>
+        </div>
+        <div class="legend" id="legend">
+          <button type="button" data-state="yes" aria-pressed="false"><b class="state yes" aria-hidden="true">✓</b> Cabe</button>
+          <button type="button" data-state="conditional" aria-pressed="false"><b class="state conditional" aria-hidden="true">!</b> Con condiciones</button>
+          <button type="button" data-state="no" aria-pressed="false"><b class="state no" aria-hidden="true">×</b> No cabe</button>
+          <button type="button" data-state="pending" aria-pressed="false"><b class="state pending" aria-hidden="true">?</b> Faltan pruebas</button>
+        </div>
+        <div id="message" class="message" hidden></div>
+        <div class="matrix" id="matrix" tabindex="0" aria-label="Matriz desplazable" hidden></div>
+        <div class="table-footer"><span>Pulsa una cabecera para filtrar o una celda para ver el detalle.</span></div>
+      </section>
+    </section>
+  </main>
+  <dialog id="details" aria-labelledby="details-title">
+    <form method="dialog"><button class="close" aria-label="Cerrar detalles">×</button></form>
+    <p class="detail-kicker" id="detail-context"></p>
+    <h2 id="details-title"></h2>
+    <div id="detail-body"></div>
+  </dialog>
+</body>
+</html>
